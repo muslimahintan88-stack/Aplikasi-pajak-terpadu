@@ -745,117 +745,179 @@
       <section id="tab-bulanan" class="tab-content space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-          <!-- LEFT CARD: Parameter Input Simulasi Pemotongan Bulanan -->
-          <div class="lg:col-span-5 panel-card p-5 sm:p-6">
-            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
-              <div class="flex items-center gap-2.5">
-                <span class="linear-icon-3d w-9 h-9 shrink-0">
-                  <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none">
-                    <defs>
-                      <linearGradient id="c1CalBody" x1="4" y1="5" x2="22" y2="24" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#475569"/>
-                        <stop offset="100%" stop-color="#0f172a"/>
-                      </linearGradient>
-                      <linearGradient id="c1Coin" x1="14" y1="13" x2="25" y2="25" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#fef08a"/>
-                        <stop offset="100%" stop-color="#eab308"/>
-                      </linearGradient>
-                    </defs>
-                    <rect x="6" y="7" width="16" height="16" rx="3.5" fill="#020617"/>
-                    <rect x="4" y="5" width="16" height="16" rx="3.5" fill="url(#c1CalBody)" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
-                    <path d="M4 8.5C4 6.567 5.567 5 7.5 5H16.5C18.433 5 20 6.567 20 8.5V10H4V8.5Z" fill="#38bdf8" fill-opacity="0.85"/>
-                    <rect x="7.5" y="12.5" width="3" height="2.2" rx="0.6" fill="#cbd5e1"/>
-                    <rect x="12" y="12.5" width="3" height="2.2" rx="0.6" fill="#cbd5e1"/>
-                    <circle cx="19.5" cy="19.5" r="5.5" fill="#78350f"/>
-                    <circle cx="18.8" cy="18.8" r="5.5" fill="url(#c1Coin)" stroke="#fef9c3" stroke-width="0.9"/>
-                    <text x="18.8" y="21.1" text-anchor="middle" font-size="6.8" font-weight="800" fill="#090d16">%</text>
-                  </svg>
-                </span>
-                <h2 class="text-base sm:text-lg font-bold text-slate-900" data-i18n="monthlySimTitle">Simulasi Pemotongan Bulanan</h2>
+          <!-- LEFT COLUMN: Kalkulator PPh 21 Bulanan Pegawai Tetap (Structured Form) -->
+          <div class="lg:col-span-6 space-y-4">
+            <!-- Header & Selector Karyawan -->
+            <div class="panel-card p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="linear-icon-3d w-9 h-9 shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none">
+                      <defs>
+                        <linearGradient id="c1CalBody" x1="4" y1="5" x2="22" y2="24" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#475569"/>
+                          <stop offset="100%" stop-color="#0f172a"/>
+                        </linearGradient>
+                        <linearGradient id="c1Coin" x1="14" y1="13" x2="25" y2="25" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#fef08a"/>
+                          <stop offset="100%" stop-color="#eab308"/>
+                        </linearGradient>
+                      </defs>
+                      <rect x="6" y="7" width="16" height="16" rx="3.5" fill="#020617"/>
+                      <rect x="4" y="5" width="16" height="16" rx="3.5" fill="url(#c1CalBody)" stroke="rgba(255,255,255,0.45)" stroke-width="1"/>
+                      <path d="M4 8.5C4 6.567 5.567 5 7.5 5H16.5C18.433 5 20 6.567 20 8.5V10H4V8.5Z" fill="#38bdf8" fill-opacity="0.85"/>
+                      <rect x="7.5" y="12.5" width="3" height="2.2" rx="0.6" fill="#cbd5e1"/>
+                      <rect x="12" y="12.5" width="3" height="2.2" rx="0.6" fill="#cbd5e1"/>
+                      <circle cx="19.5" cy="19.5" r="5.5" fill="#78350f"/>
+                      <circle cx="18.8" cy="18.8" r="5.5" fill="url(#c1Coin)" stroke="#fef9c3" stroke-width="0.9"/>
+                      <text x="18.8" y="21.1" text-anchor="middle" font-size="6.8" font-weight="800" fill="#090d16">%</text>
+                    </svg>
+                  </span>
+                  <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900" data-i18n="monthlySimTitle">Kalkulator PPh 21 Bulanan Pegawai Tetap</h2>
+                    <p class="text-[11px] text-slate-500">PP No. 58 Tahun 2023 &amp; PMK No. 168 Tahun 2023</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-sky-50 text-sky-700 border border-sky-200">TER Bulanan</span>
               </div>
-              <button onclick="resetActiveMonthlyEmployee()" class="text-xs sm:text-sm font-semibold text-rose-600 hover:text-rose-700 transition" data-i18n="btnReset">Reset</button>
+
+              <!-- Bar Pilih / Tambah / Hapus Karyawan -->
+              <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="text-xs font-semibold text-slate-600" data-i18n="selectEmployeeLabel">Karyawan yang Sedang Diedit</label>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="addNewEmployee()" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                      + <span data-i18n="btnAddEmp">Tambah Karyawan</span>
+                    </button>
+                    <button onclick="deleteActiveEmployee()" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition">
+                      <span data-i18n="btnDelEmp">Hapus</span>
+                    </button>
+                  </div>
+                </div>
+                <select id="monthlyEmpSelector" onchange="selectEmployee(this.value)" class="tax-input text-xs sm:text-sm font-semibold bg-white"></select>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+                  <input type="text" id="m_nama" oninput="syncEmployeeTextField('nama', this.value)" class="tax-input-sm bg-white" placeholder="Nama Karyawan..." />
+                  <input type="text" id="m_npwp" oninput="syncEmployeeTextField('npwp', this.value)" class="tax-input-sm bg-white" placeholder="NPWP / NIK..." />
+                </div>
+              </div>
             </div>
 
-            <!-- Bar Pilih / Tambah / Hapus Karyawan -->
-            <div class="mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <label class="text-xs font-semibold text-slate-600" data-i18n="selectEmployeeLabel">Karyawan yang Sedang Diedit</label>
-                <div class="flex items-center gap-1.5">
-                  <button onclick="addNewEmployee()" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition">
-                    + <span data-i18n="btnAddEmp">Tambah Karyawan</span>
-                  </button>
-                  <button onclick="deleteActiveEmployee()" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition">
-                    <span data-i18n="btnDelEmp">Hapus</span>
-                  </button>
-                </div>
-              </div>
-              <select id="monthlyEmpSelector" onchange="selectEmployee(this.value)" class="tax-input text-sm font-semibold bg-white"></select>
-            </div>
-
-            <div class="space-y-4">
-              <!-- Nama Karyawan & NPWP/NIK -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5" data-i18n="empNameLabel">Nama Karyawan</label>
-                  <input type="text" id="m_nama" oninput="syncEmployeeTextField('nama', this.value)" class="tax-input" placeholder="Nama Karyawan..." />
-                </div>
-                <div>
-                  <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5">NPWP / NIK</label>
-                  <input type="text" id="m_npwp" oninput="syncEmployeeTextField('npwp', this.value)" class="tax-input" placeholder="NPWP / NIK..." />
-                </div>
+            <!-- Section A: Informasi Status Pegawai Tetap -->
+            <div class="panel-card p-4 sm:p-5 space-y-4">
+              <div class="flex items-center gap-2.5 pb-2.5 border-b border-slate-100">
+                <span class="w-6 h-6 rounded-md bg-sky-100 text-sky-700 font-extrabold text-xs flex items-center justify-center shrink-0">A</span>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">Informasi Status Pegawai Tetap</h3>
               </div>
 
-              <!-- Status PTKP + Kategori TER -->
               <div>
-                <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5" data-i18n="selectPtkpTerLabel">Pilih Status PTKP (Menentukan Kategori TER)</label>
-                <select id="m_ptkp" onchange="syncEmployeeTextField('ptkp', this.value)" class="tax-input">
-                  <option value="TK/0">TK/0 - PTKP Rp 54.000.000 (TER A)</option>
-                  <option value="TK/1">TK/1 - PTKP Rp 58.500.000 (TER A)</option>
-                  <option value="K/0">K/0 - PTKP Rp 58.500.000 (TER A)</option>
-                  <option value="TK/2">TK/2 - PTKP Rp 63.000.000 (TER B)</option>
-                  <option value="TK/3">TK/3 - PTKP Rp 67.500.000 (TER B)</option>
-                  <option value="K/1">K/1 - PTKP Rp 63.000.000 (TER B)</option>
-                  <option value="K/2">K/2 - PTKP Rp 67.500.000 (TER B)</option>
-                  <option value="K/3">K/3 - PTKP Rp 72.000.000 (TER C)</option>
-                  <option value="K/I/0">K/I/0 - PTKP Rp 112.500.000 (TER A)</option>
-                  <option value="K/I/1">K/I/1 - PTKP Rp 117.000.000 (TER B)</option>
-                  <option value="K/I/2">K/I/2 - PTKP Rp 121.500.000 (TER B)</option>
-                  <option value="K/I/3">K/I/3 - PTKP Rp 126.000.000 (TER C)</option>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="selectPtkpTerLabel">Status PTKP</label>
+                <select id="m_ptkp" onchange="syncEmployeeTextField('ptkp', this.value)" class="tax-input text-xs sm:text-sm">
+                  <option value="TK/0">TK/0 — tidak kawin, tanpa tanggungan (TER A)</option>
+                  <option value="TK/1">TK/1 — tidak kawin, 1 tanggungan (TER A)</option>
+                  <option value="K/0">K/0 — kawin, tanpa tanggungan (TER A)</option>
+                  <option value="TK/2">TK/2 — tidak kawin, 2 tanggungan (TER B)</option>
+                  <option value="TK/3">TK/3 — tidak kawin, 3 tanggungan (TER B)</option>
+                  <option value="K/1">K/1 — kawin, 1 tanggungan (TER B)</option>
+                  <option value="K/2">K/2 — kawin, 2 tanggungan (TER B)</option>
+                  <option value="K/3">K/3 — kawin, 3 tanggungan (TER C)</option>
+                  <option value="K/I/0">K/I/0 — kawin penghasilan digabung, 0 tanggungan (TER A)</option>
+                  <option value="K/I/1">K/I/1 — kawin penghasilan digabung, 1 tanggungan (TER B)</option>
+                  <option value="K/I/2">K/I/2 — kawin penghasilan digabung, 2 tanggungan (TER B)</option>
+                  <option value="K/I/3">K/I/3 — kawin penghasilan digabung, 3 tanggungan (TER C)</option>
                 </select>
               </div>
 
-              <!-- Gaji Pokok Sebulan -->
               <div>
-                <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5" data-i18n="baseSalaryMonthLabel">Gaji Pokok Sebulan</label>
-                <input type="text" inputmode="numeric" id="m_gaji" oninput="handleEmployeeNumericInput(this, 'gajiBulanan')" placeholder="0" class="tax-input font-semibold" />
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Skema Penghitungan</label>
+                <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 border border-slate-200">
+                  <button type="button" id="m_scheme_gross" onclick="setEmployeeScheme('monthly', 'gross')" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-white text-sky-700 border border-sky-500 shadow-xs transition cursor-pointer">
+                    Gross
+                  </button>
+                  <button type="button" id="m_scheme_grossup" onclick="setEmployeeScheme('monthly', 'gross-up')" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                    Gross-up
+                  </button>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section B: Penghasilan (2-Column Row Layout) -->
+            <div class="panel-card p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-md bg-sky-100 text-sky-700 font-extrabold text-xs flex items-center justify-center shrink-0">B</span>
+                  <h3 class="text-sm sm:text-base font-bold text-slate-900">Penghasilan</h3>
+                </div>
+                <span id="m_grossup_badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Mode Gross-up Aktif</span>
               </div>
 
-              <!-- Tunjangan PPh 21 / Tunjangan Lain -->
-              <div>
-                <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5" data-i18n="allowanceMonthLabel">Tunjangan PPh 21 / Tunjangan Lain</label>
-                <input type="text" inputmode="numeric" id="m_tunjangan" oninput="handleEmployeeNumericInput(this, 'tunjanganBulanan')" placeholder="0" class="tax-input" />
+              <div class="divide-y divide-slate-100">
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <label for="m_gaji" class="text-xs sm:text-sm text-slate-700 leading-snug">Gaji/Pensiun atau THT/JHT</label>
+                  <input type="text" inputmode="numeric" id="m_gaji" oninput="handleEmployeeNumericInput(this, 'gajiBulanan')" placeholder="0" class="tax-input w-40 sm:w-48 text-right font-semibold shrink-0" />
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div>
+                    <label for="m_tunjangan" class="text-xs sm:text-sm text-slate-700 leading-snug">Tunjangan PPh</label>
+                    <div id="m_tunjPph_hint" class="hidden text-[10px] text-emerald-600 font-semibold">Otomatis = PPh 21 TER</div>
+                  </div>
+                  <input type="text" inputmode="numeric" id="m_tunjangan" oninput="handleEmployeeNumericInput(this, 'tunjanganBulanan')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <label for="m_tunjLain" class="text-xs sm:text-sm text-slate-700 leading-snug">Tunjangan Lainnya, Uang Lembur, dan sebagainya</label>
+                  <input type="text" inputmode="numeric" id="m_tunjLain" oninput="handleEmployeeNumericInput(this, 'tunjLainBulanan')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <label for="m_honorarium" class="text-xs sm:text-sm text-slate-700 leading-snug">Honorarium dan Imbalan Lainnya Sejenisnya</label>
+                  <input type="text" inputmode="numeric" id="m_honorarium" oninput="handleEmployeeNumericInput(this, 'honorariumBulanan')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <label for="m_premi" class="text-xs sm:text-sm text-slate-700 leading-snug">Premi Asuransi yang dibayar Pemberi Kerja</label>
+                  <input type="text" inputmode="numeric" id="m_premi" oninput="handleEmployeeNumericInput(this, 'premiBulanan')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <label for="m_natura" class="text-xs sm:text-sm text-slate-700 leading-snug">Natura dan Kenikmatan Lainnya</label>
+                  <input type="text" inputmode="numeric" id="m_natura" oninput="handleEmployeeNumericInput(this, 'naturaBulanan')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <label for="m_thr" class="text-xs sm:text-sm text-slate-700 leading-snug">Tantiem, Bonus, Gratifikasi, Jasa Produksi dan THR</label>
+                  <input type="text" inputmode="numeric" id="m_thr" oninput="handleEmployeeNumericInput(this, 'thrBulanan')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <!-- Highlighted Penghasilan Bruto Row -->
+                <div class="pt-3 pb-1 flex items-center justify-between gap-3">
+                  <span class="text-xs sm:text-sm font-extrabold text-slate-900">Penghasilan Bruto</span>
+                  <input type="text" id="m_bruto_box" readonly value="0" class="w-40 sm:w-48 text-right font-extrabold text-sm text-slate-900 bg-sky-50 border border-sky-300 rounded-xl px-3.5 py-2.5 shrink-0 focus:outline-none" />
+                </div>
               </div>
 
-              <!-- THR / Bonus Bulan Ini -->
-              <div>
-                <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5" data-i18n="thrMonthLabel">THR / Bonus Bulan Ini (Opsional)</label>
-                <input type="text" inputmode="numeric" id="m_thr" oninput="handleEmployeeNumericInput(this, 'thrBulanan')" placeholder="0" class="tax-input" />
-              </div>
-
-              <!-- Action Buttons -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
-                <button onclick="recalculateAll(true)" class="w-full py-3 px-4 rounded-xl bg-theme-primary hover:bg-theme-primary text-theme-accent font-bold text-xs sm:text-sm shadow-sm transition">
-                  <span data-i18n="btnCalcMonthly">Hitung PPh 21 TER</span>
+              <!-- Bottom Action Bar (Isi dengan data contoh, Clear, Hitung) -->
+              <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="fillSampleMonthlyData()" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+                  <span>Isi dengan data contoh</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-slate-950">Standard</span>
                 </button>
-                <button onclick="addNewEmployee()" class="w-full py-3 px-4 rounded-xl bg-emerald-600 hover:bg-emerald-700 text-white font-bold text-xs sm:text-sm shadow-sm transition">
-                  + <span data-i18n="btnSaveToList">Simpan / Tambah Baru</span>
-                </button>
+                <div class="flex items-center gap-2 ml-auto">
+                  <button type="button" onclick="resetActiveMonthlyEmployee()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-xs font-semibold text-slate-700 transition">
+                    <span>🗑️</span>
+                    <span>Clear</span>
+                  </button>
+                  <button type="button" onclick="recalculateAll(true)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-theme-primary hover:bg-theme-primary text-theme-accent text-xs sm:text-sm font-bold shadow-sm transition">
+                    <span>🧮</span>
+                    <span>Hitung</span>
+                  </button>
+                </div>
               </div>
             </div>
           </div>
 
           <!-- RIGHT COLUMN: 2 Kartu Ringkasan & Rincian Rumus TER PP 58/2023 -->
-          <div class="lg:col-span-7 space-y-5">
+          <div class="lg:col-span-6 space-y-5 lg:sticky lg:top-28">
             <!-- 2 Summary Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="bg-theme-primary rounded-2xl p-5 sm:p-6 text-white shadow-sm flex flex-col justify-between">
@@ -885,6 +947,10 @@
               </div>
 
               <div class="divide-y divide-slate-100 text-sm">
+                <div class="py-3 flex items-center justify-between">
+                  <span class="text-slate-600">Skema Penghitungan:</span>
+                  <span id="m_res_scheme_badge" class="px-2.5 py-0.5 rounded-md text-xs font-bold bg-sky-50 text-sky-700 border border-sky-200">Gross</span>
+                </div>
                 <div class="py-3 flex items-center justify-between">
                   <span class="text-slate-600" data-i18n="grossThisMonth">Penghasilan Bruto Bulan Ini:</span>
                   <span id="m_res_bruto" class="font-bold text-slate-900">Rp 0</span>
@@ -956,148 +1022,309 @@
       <section id="tab-tahunan" class="tab-content hidden space-y-6">
         <div class="grid grid-cols-1 lg:grid-cols-12 gap-6 items-start">
 
-          <!-- LEFT CARD: Parameter Input Karyawan Tahunan -->
-          <div class="lg:col-span-5 panel-card p-5 sm:p-6">
-            <div class="flex items-center justify-between pb-4 mb-4 border-b border-slate-100">
-              <div class="flex items-center gap-2.5">
-                <span class="linear-icon-3d w-9 h-9 shrink-0">
-                  <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none">
-                    <defs>
-                      <linearGradient id="c2DocFront" x1="5" y1="4" x2="20" y2="23" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#64748b"/>
-                        <stop offset="100%" stop-color="#0f172a"/>
-                      </linearGradient>
-                      <linearGradient id="c2Seal" x1="14" y1="14" x2="24" y2="24" gradientUnits="userSpaceOnUse">
-                        <stop offset="0%" stop-color="#fde047"/>
-                        <stop offset="100%" stop-color="#d97706"/>
-                      </linearGradient>
-                    </defs>
-                    <rect x="7.5" y="6.5" width="14" height="17" rx="3" fill="#1e293b" stroke="rgba(255,255,255,0.2)" stroke-width="0.9"/>
-                    <rect x="5" y="4" width="14" height="17" rx="3" fill="url(#c2DocFront)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
-                    <line x1="8" y1="9" x2="16" y2="9" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round"/>
-                    <line x1="8" y1="12.5" x2="14" y2="12.5" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round"/>
-                    <circle cx="19.5" cy="19.5" r="5.3" fill="#78350f"/>
-                    <circle cx="18.8" cy="18.8" r="5.3" fill="url(#c2Seal)" stroke="#fef9c3" stroke-width="0.9"/>
-                    <path d="M16.5 18.9L18.1 20.5L21.3 17.3" stroke="#090d16" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
-                  </svg>
-                </span>
-                <h2 class="text-base sm:text-lg font-bold text-slate-900" data-i18n="annualParamTitle">Parameter Input Karyawan</h2>
+          <!-- LEFT COLUMN: Kalkulator PPh 21 Tahunan Pegawai Tetap (Sections A, B, C) -->
+          <div class="lg:col-span-6 space-y-4">
+            <!-- Header & Selector Karyawan -->
+            <div class="panel-card p-4 sm:p-5">
+              <div class="flex flex-wrap items-center justify-between gap-2.5">
+                <div class="flex items-center gap-2.5">
+                  <span class="linear-icon-3d w-9 h-9 shrink-0">
+                    <svg class="w-5 h-5" viewBox="0 0 28 28" fill="none">
+                      <defs>
+                        <linearGradient id="c2DocFront" x1="5" y1="4" x2="20" y2="23" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#64748b"/>
+                          <stop offset="100%" stop-color="#0f172a"/>
+                        </linearGradient>
+                        <linearGradient id="c2Seal" x1="14" y1="14" x2="24" y2="24" gradientUnits="userSpaceOnUse">
+                          <stop offset="0%" stop-color="#fde047"/>
+                          <stop offset="100%" stop-color="#d97706"/>
+                        </linearGradient>
+                      </defs>
+                      <rect x="7.5" y="6.5" width="14" height="17" rx="3" fill="#1e293b" stroke="rgba(255,255,255,0.2)" stroke-width="0.9"/>
+                      <rect x="5" y="4" width="14" height="17" rx="3" fill="url(#c2DocFront)" stroke="rgba(255,255,255,0.5)" stroke-width="1"/>
+                      <line x1="8" y1="9" x2="16" y2="9" stroke="#e2e8f0" stroke-width="1.4" stroke-linecap="round"/>
+                      <line x1="8" y1="12.5" x2="14" y2="12.5" stroke="#94a3b8" stroke-width="1.4" stroke-linecap="round"/>
+                      <circle cx="19.5" cy="19.5" r="5.3" fill="#78350f"/>
+                      <circle cx="18.8" cy="18.8" r="5.3" fill="url(#c2Seal)" stroke="#fef9c3" stroke-width="0.9"/>
+                      <path d="M16.5 18.9L18.1 20.5L21.3 17.3" stroke="#090d16" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+                    </svg>
+                  </span>
+                  <div>
+                    <h2 class="text-base sm:text-lg font-extrabold text-slate-900" data-i18n="annualParamTitle">Kalkulator PPh 21 Tahunan Pegawai Tetap</h2>
+                    <p class="text-[11px] text-slate-500">Formulir 1721-A1 &amp; Pasal 17 UU HPP</p>
+                  </div>
+                </div>
+                <span class="px-2.5 py-1 rounded-full text-[11px] font-bold bg-amber-50 text-amber-800 border border-amber-200">1721-A1</span>
               </div>
-              <button onclick="resetActiveAnnualEmployee()" class="text-xs sm:text-sm font-semibold text-rose-600 hover:text-rose-700 transition" data-i18n="btnReset">Reset</button>
+
+              <!-- Bar Pilih / Tambah / Hapus Karyawan -->
+              <div class="mt-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80 space-y-2.5">
+                <div class="flex items-center justify-between gap-2">
+                  <label class="text-xs font-semibold text-slate-600" data-i18n="selectEmployeeLabel">Karyawan yang Sedang Diedit</label>
+                  <div class="flex items-center gap-1.5">
+                    <button onclick="addNewEmployee()" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition">
+                      + <span data-i18n="btnAddEmp">Tambah Karyawan</span>
+                    </button>
+                    <button onclick="deleteActiveEmployee()" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition">
+                      <span data-i18n="btnDelEmp">Hapus</span>
+                    </button>
+                  </div>
+                </div>
+                <select id="annualEmpSelector" onchange="selectEmployee(this.value)" class="tax-input text-xs sm:text-sm font-semibold bg-white"></select>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-0.5">
+                  <input type="text" id="a_nama" oninput="syncEmployeeTextField('nama', this.value)" class="tax-input-sm bg-white" placeholder="Nama Karyawan..." />
+                  <input type="text" id="a_npwp" oninput="syncEmployeeTextField('npwp', this.value)" class="tax-input-sm bg-white" placeholder="NPWP / NIK..." />
+                </div>
+              </div>
             </div>
 
-            <!-- Bar Pilih / Tambah / Hapus Karyawan -->
-            <div class="mb-4 p-3 rounded-xl bg-slate-50 border border-slate-200/80">
-              <div class="flex items-center justify-between gap-2 mb-1.5">
-                <label class="text-xs font-semibold text-slate-600" data-i18n="selectEmployeeLabel">Karyawan yang Sedang Diedit</label>
-                <div class="flex items-center gap-1.5">
-                  <button onclick="addNewEmployee()" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-emerald-600 hover:bg-emerald-700 text-white transition">
-                    + <span data-i18n="btnAddEmp">Tambah Karyawan</span>
-                  </button>
-                  <button onclick="deleteActiveEmployee()" class="text-[11px] font-semibold px-2.5 py-1 rounded-lg bg-rose-50 hover:bg-rose-100 text-rose-600 border border-rose-200 transition">
-                    <span data-i18n="btnDelEmp">Hapus</span>
-                  </button>
-                </div>
-              </div>
-              <select id="annualEmpSelector" onchange="selectEmployee(this.value)" class="tax-input text-sm font-semibold bg-white"></select>
-            </div>
-
-            <div class="space-y-4">
-              <!-- Nama Karyawan & NPWP/NIK -->
-              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5" data-i18n="empNameLabel">Nama Karyawan</label>
-                  <input type="text" id="a_nama" oninput="syncEmployeeTextField('nama', this.value)" class="tax-input" placeholder="Nama Karyawan..." />
-                </div>
-                <div>
-                  <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5">NPWP / NIK</label>
-                  <input type="text" id="a_npwp" oninput="syncEmployeeTextField('npwp', this.value)" class="tax-input" placeholder="NPWP / NIK..." />
-                </div>
+            <!-- Section A: Informasi Status Pegawai Tetap -->
+            <div class="panel-card p-4 sm:p-5 space-y-4">
+              <div class="flex items-center gap-2.5 pb-2.5 border-b border-slate-100">
+                <span class="w-6 h-6 rounded-md bg-sky-100 text-sky-700 font-extrabold text-xs flex items-center justify-center shrink-0">A</span>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">Informasi Status Pegawai Tetap</h3>
               </div>
 
-              <!-- Status PTKP -->
               <div>
-                <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1.5" data-i18n="ptkpStatusLabel">Status PTKP</label>
-                <select id="a_ptkp" onchange="syncEmployeeTextField('ptkp', this.value)" class="tax-input">
-                  <option value="TK/0">TK/0 - Tidak Kawin, 0 Tanggungan (Rp 54.000.000)</option>
-                  <option value="TK/1">TK/1 - Tidak Kawin, 1 Tanggungan (Rp 58.500.000)</option>
-                  <option value="TK/2">TK/2 - Tidak Kawin, 2 Tanggungan (Rp 63.000.000)</option>
-                  <option value="TK/3">TK/3 - Tidak Kawin, 3 Tanggungan (Rp 67.500.000)</option>
-                  <option value="K/0">K/0 - Kawin, 0 Tanggungan (Rp 58.500.000)</option>
-                  <option value="K/1">K/1 - Kawin, 1 Tanggungan (Rp 63.000.000)</option>
-                  <option value="K/2">K/2 - Kawin, 2 Tanggungan (Rp 67.500.000)</option>
-                  <option value="K/3">K/3 - Kawin, 3 Tanggungan (Rp 72.000.000)</option>
-                  <option value="K/I/0">K/I/0 - Kawin Penghasilan Digabung, 0 Tanggungan (Rp 112.500.000)</option>
-                  <option value="K/I/1">K/I/1 - Kawin Penghasilan Digabung, 1 Tanggungan (Rp 117.000.000)</option>
-                  <option value="K/I/2">K/I/2 - Kawin Penghasilan Digabung, 2 Tanggungan (Rp 121.500.000)</option>
-                  <option value="K/I/3">K/I/3 - Kawin Penghasilan Digabung, 3 Tanggungan (Rp 126.000.000)</option>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5" data-i18n="ptkpStatusLabel">PTKP</label>
+                <select id="a_ptkp" onchange="syncEmployeeTextField('ptkp', this.value)" class="tax-input text-xs sm:text-sm">
+                  <option value="TK/0">TK/0 — Rp54.000.000</option>
+                  <option value="TK/1">TK/1 — Rp58.500.000</option>
+                  <option value="TK/2">TK/2 — Rp63.000.000</option>
+                  <option value="TK/3">TK/3 — Rp67.500.000</option>
+                  <option value="K/0">K/0 — Rp58.500.000</option>
+                  <option value="K/1">K/1 — Rp63.000.000</option>
+                  <option value="K/2">K/2 — Rp67.500.000</option>
+                  <option value="K/3">K/3 — Rp72.000.000</option>
+                  <option value="K/I/0">K/I/0 — Rp112.500.000</option>
+                  <option value="K/I/1">K/I/1 — Rp117.000.000</option>
+                  <option value="K/I/2">K/I/2 — Rp121.500.000</option>
+                  <option value="K/I/3">K/I/3 — Rp126.000.000</option>
                 </select>
               </div>
 
-              <!-- KOMPONEN GAJI POKOK -->
-              <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200/80 space-y-3">
-                <div class="text-[11px] font-extrabold uppercase tracking-wider text-slate-500" data-i18n="baseSalaryCompHeader">KOMPONEN GAJI POKOK</div>
-                <div class="grid grid-cols-2 gap-3">
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Tunjangan Pajak</label>
+                <div class="grid grid-cols-2 p-1 rounded-xl bg-slate-100 border border-slate-200">
+                  <button type="button" id="a_scheme_gross" onclick="setEmployeeScheme('annual', 'gross')" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-white text-sky-700 border border-sky-500 shadow-xs transition cursor-pointer">
+                    Gross
+                  </button>
+                  <button type="button" id="a_scheme_grossup" onclick="setEmployeeScheme('annual', 'gross-up')" class="py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer">
+                    Gross-up
+                  </button>
+                </div>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Penghitungan</label>
+                <select id="a_penghitungan" onchange="syncEmployeeTextField('penghitunganMode', this.value)" class="tax-input text-xs sm:text-sm">
+                  <option value="setahun">Setahun</option>
+                  <option value="disetahunkan">Disetahunkan (Pegawai Baru / Pindah / Berhenti)</option>
+                </select>
+              </div>
+
+              <div>
+                <label class="block text-xs font-semibold text-slate-700 mb-1.5">Masa Penghasilan</label>
+                <div class="grid grid-cols-1 sm:grid-cols-11 items-center gap-2">
+                  <select id="a_masaAwal" onchange="handleMasaChange()" class="tax-input text-xs sm:text-sm sm:col-span-5">
+                    <option value="1">Januari</option>
+                    <option value="2">Februari</option>
+                    <option value="3">Maret</option>
+                    <option value="4">April</option>
+                    <option value="5">Mei</option>
+                    <option value="6">Juni</option>
+                    <option value="7">Juli</option>
+                    <option value="8">Agustus</option>
+                    <option value="9">September</option>
+                    <option value="10">Oktober</option>
+                    <option value="11">November</option>
+                    <option value="12">Desember</option>
+                  </select>
+                  <span class="text-xs font-bold text-slate-500 text-center sm:col-span-1">s/d</span>
+                  <select id="a_masaAkhir" onchange="handleMasaChange()" class="tax-input text-xs sm:text-sm sm:col-span-5">
+                    <option value="1">Januari</option>
+                    <option value="2">Februari</option>
+                    <option value="3">Maret</option>
+                    <option value="4">April</option>
+                    <option value="5">Mei</option>
+                    <option value="6">Juni</option>
+                    <option value="7">Juli</option>
+                    <option value="8">Agustus</option>
+                    <option value="9">September</option>
+                    <option value="10">Oktober</option>
+                    <option value="11">November</option>
+                    <option value="12" selected>Desember</option>
+                  </select>
+                </div>
+              </div>
+            </div>
+
+            <!-- Section B: Penghasilan (Numbered 1 to 8) -->
+            <div class="panel-card p-4 sm:p-5 space-y-3">
+              <div class="flex items-center justify-between pb-2.5 border-b border-slate-100">
+                <div class="flex items-center gap-2.5">
+                  <span class="w-6 h-6 rounded-md bg-sky-100 text-sky-700 font-extrabold text-xs flex items-center justify-center shrink-0">B</span>
+                  <h3 class="text-sm sm:text-base font-bold text-slate-900">Penghasilan</h3>
+                </div>
+                <span id="a_grossup_badge" class="hidden text-[11px] font-bold px-2 py-0.5 rounded bg-emerald-50 text-emerald-700 border border-emerald-200">Mode Gross-up Aktif</span>
+              </div>
+
+              <div class="divide-y divide-slate-100">
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">1</span>
+                    <label for="a_gaji" class="text-xs sm:text-sm text-slate-700 leading-snug">Gaji/Pensiun atau THT/JHT</label>
+                  </div>
+                  <input type="text" inputmode="numeric" id="a_gaji" oninput="handleEmployeeNumericInput(this, 'aGaji')" placeholder="0" class="tax-input w-40 sm:w-48 text-right font-semibold shrink-0" />
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">2</span>
+                    <div>
+                      <label for="a_tunjPph" class="text-xs sm:text-sm text-slate-700 leading-snug">Tunjangan PPh</label>
+                      <div id="a_tunjPph_hint" class="hidden text-[10px] text-emerald-600 font-semibold">Otomatis = PPh 21 Setahun</div>
+                    </div>
+                  </div>
+                  <input type="text" inputmode="numeric" id="a_tunjPph" oninput="handleEmployeeNumericInput(this, 'aTunjPph')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">3</span>
+                    <label for="a_tunjLain" class="text-xs sm:text-sm text-slate-700 leading-snug">Tunjangan Lainnya, Uang Lembur, dan sebagainya</label>
+                  </div>
+                  <input type="text" inputmode="numeric" id="a_tunjLain" oninput="handleEmployeeNumericInput(this, 'aTunjLain')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">4</span>
+                    <label for="a_honorarium" class="text-xs sm:text-sm text-slate-700 leading-snug">Honorarium dan Imbalan Lainnya Sejenisnya</label>
+                  </div>
+                  <input type="text" inputmode="numeric" id="a_honorarium" oninput="handleEmployeeNumericInput(this, 'aHonorarium')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">5</span>
+                    <label for="a_premiAsuransi" class="text-xs sm:text-sm text-slate-700 leading-snug">Premi Asuransi yang dibayar Pemberi Kerja</label>
+                  </div>
+                  <input type="text" inputmode="numeric" id="a_premiAsuransi" oninput="handleEmployeeNumericInput(this, 'aPremiAsuransi')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">6</span>
+                    <label for="a_natura" class="text-xs sm:text-sm text-slate-700 leading-snug">Natura dan Kenikmatan Lainnya</label>
+                  </div>
+                  <input type="text" inputmode="numeric" id="a_natura" oninput="handleEmployeeNumericInput(this, 'aNatura')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">7</span>
+                    <label for="a_thrSetahun" class="text-xs sm:text-sm text-slate-700 leading-snug">Tantiem, Bonus, Gratifikasi, Jasa Produksi dan THR</label>
+                  </div>
+                  <input type="text" inputmode="numeric" id="a_thrSetahun" oninput="handleEmployeeNumericInput(this, 'thrSetahun')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <!-- Item 8: Penghasilan Bruto (Highlighted Box) -->
+                <div class="pt-3 pb-1 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded bg-sky-100 text-sky-700 font-extrabold text-[11px] flex items-center justify-center shrink-0">8</span>
+                    <span class="text-xs sm:text-sm font-extrabold text-slate-900">Penghasilan Bruto</span>
+                  </div>
+                  <input type="text" id="a_bruto_box" readonly value="0" class="w-40 sm:w-48 text-right font-extrabold text-sm text-slate-900 bg-sky-50 border border-sky-300 rounded-xl px-3.5 py-2.5 shrink-0 focus:outline-none" />
+                </div>
+              </div>
+            </div>
+
+            <!-- Section C: Pengurangan (Numbered 9 to 12) + Kredit TER Jan-Nov -->
+            <div class="panel-card p-4 sm:p-5 space-y-3">
+              <div class="flex items-center gap-2.5 pb-2.5 border-b border-slate-100">
+                <span class="w-6 h-6 rounded-md bg-sky-100 text-sky-700 font-extrabold text-xs flex items-center justify-center shrink-0">C</span>
+                <h3 class="text-sm sm:text-base font-bold text-slate-900">Pengurangan</h3>
+              </div>
+
+              <div class="divide-y divide-slate-100">
+                <!-- Item 9: Biaya Jabatan (Auto-calculated shaded box) -->
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">9</span>
+                    <div>
+                      <span class="text-xs sm:text-sm font-medium text-slate-800">Biaya Jabatan</span>
+                      <div class="text-[10px] text-slate-400">5% × Bruto (maks. Rp 500 rb/bln)</div>
+                    </div>
+                  </div>
+                  <input type="text" id="a_biayaJabatan_box" readonly value="0" class="w-40 sm:w-48 text-right font-semibold text-sm text-slate-800 bg-sky-50/70 border border-sky-200 rounded-xl px-3.5 py-2 shrink-0 focus:outline-none" />
+                </div>
+
+                <!-- Item 10: Iuran Pensiun / THT / JHT -->
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">10</span>
+                    <label for="a_iuranPensiun" class="text-xs sm:text-sm text-slate-700 leading-snug">Iuran Pensiun atau Iuran THT/JHT</label>
+                  </div>
+                  <input type="text" inputmode="numeric" id="a_iuranPensiun" oninput="handleEmployeeNumericInput(this, 'aIuranPensiun')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <!-- Item 11: Zakat / Sumbangan Keagamaan Wajib -->
+                <div class="py-2.5 flex items-center justify-between gap-3">
+                  <div class="flex items-start gap-2.5">
+                    <span class="w-5 h-5 rounded bg-slate-100 text-slate-600 font-bold text-[11px] flex items-center justify-center shrink-0 mt-0.5">11</span>
+                    <label for="a_zakat" class="text-xs sm:text-sm text-slate-700 leading-snug">Zakat/Sumbangan Keagamaan yang Bersifat Wajib yang Dibayarkan Melalui Pemberi Kerja</label>
+                  </div>
+                  <input type="text" inputmode="numeric" id="a_zakat" oninput="handleEmployeeNumericInput(this, 'aZakat')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
+                </div>
+
+                <!-- Item 12: Jumlah Pengurang -->
+                <div class="py-3 flex items-center justify-between gap-3">
+                  <div class="flex items-center gap-2.5">
+                    <span class="w-5 h-5 rounded bg-sky-100 text-sky-700 font-extrabold text-[11px] flex items-center justify-center shrink-0">12</span>
+                    <span class="text-xs sm:text-sm font-extrabold text-slate-900">Jumlah Pengurang</span>
+                  </div>
+                  <input type="text" id="a_jumlahPengurang_box" readonly value="0" class="w-40 sm:w-48 text-right font-extrabold text-sm text-slate-900 bg-sky-50 border border-sky-300 rounded-xl px-3.5 py-2.5 shrink-0 focus:outline-none" />
+                </div>
+
+                <!-- Kredit Pajak Jan-Nov (TER) untuk Rekonsiliasi Masa Desember -->
+                <div class="py-2.5 flex items-center justify-between gap-3">
                   <div>
-                    <label class="block text-xs font-medium text-slate-600 mb-1" data-i18n="decSalaryLabel">Gaji Desember</label>
-                    <input type="text" inputmode="numeric" id="a_gajiDes" oninput="handleEmployeeNumericInput(this, 'gajiDes')" placeholder="0" class="tax-input" />
+                    <label for="a_pphJanNov" class="text-xs sm:text-sm font-medium text-slate-700 leading-snug">PPh 21 Telah Dipotong Jan–Nov (TER)</label>
+                    <button type="button" onclick="autoFillJanNovTer()" class="block text-[10px] font-bold text-sky-600 hover:underline mt-0.5">⚡ Hitung Otomatis TER Jan–Nov</button>
                   </div>
-                  <div>
-                    <label class="block text-xs font-medium text-slate-600 mb-1" data-i18n="janNovSalaryLabel">Gaji Jan–Nov (11 bln)</label>
-                    <input type="text" inputmode="numeric" id="a_gajiJanNov" oninput="handleEmployeeNumericInput(this, 'gajiJanNov')" placeholder="0" class="tax-input" />
-                  </div>
+                  <input type="text" inputmode="numeric" id="a_pphJanNov" oninput="handleEmployeeNumericInput(this, 'pphJanNov')" placeholder="0" class="tax-input w-40 sm:w-48 text-right shrink-0" />
                 </div>
               </div>
 
-              <!-- Tunj. PPh 21 (Des) & BPJS (Des) -->
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">Tunj. PPh 21 (Des)</label>
-                  <input type="text" inputmode="numeric" id="a_tunjDes" oninput="handleEmployeeNumericInput(this, 'tunjDes')" placeholder="0" class="tax-input" />
-                </div>
-                <div>
-                  <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">BPJS (Desember)</label>
-                  <input type="text" inputmode="numeric" id="a_bpjsDes" oninput="handleEmployeeNumericInput(this, 'bpjsDes')" placeholder="0" class="tax-input" />
-                </div>
-              </div>
-
-              <!-- Tunj. PPh 21 (Jan-Nov) & BPJS (Jan-Nov) -->
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">Tunj. PPh 21 (Jan–Nov)</label>
-                  <input type="text" inputmode="numeric" id="a_tunjJanNov" oninput="handleEmployeeNumericInput(this, 'tunjJanNov')" placeholder="0" class="tax-input" />
-                </div>
-                <div>
-                  <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">BPJS (Jan–Nov)</label>
-                  <input type="text" inputmode="numeric" id="a_bpjsJanNov" oninput="handleEmployeeNumericInput(this, 'bpjsJanNov')" placeholder="0" class="tax-input" />
-                </div>
-              </div>
-
-              <!-- THR/Bonus Setahun & PPh 21 Sudah Dipotong Jan-Nov -->
-              <div class="grid grid-cols-2 gap-3">
-                <div>
-                  <label class="block text-xs sm:text-sm font-medium text-slate-700 mb-1">THR / Bonus Setahun</label>
-                  <input type="text" inputmode="numeric" id="a_thrSetahun" oninput="handleEmployeeNumericInput(this, 'thrSetahun')" placeholder="0" class="tax-input" />
-                </div>
-                <div>
-                  <div class="flex items-center justify-between mb-1">
-                    <label class="block text-xs sm:text-sm font-medium text-slate-700">PPh 21 Jan–Nov (TER)</label>
-                    <button type="button" onclick="autoFillJanNovTer()" class="text-[10px] font-bold text-blue-600 hover:underline" title="Hitung otomatis total PPh TER Jan-Nov">Auto TER</button>
-                  </div>
-                  <input type="text" inputmode="numeric" id="a_pphJanNov" oninput="handleEmployeeNumericInput(this, 'pphJanNov')" placeholder="0" class="tax-input" />
+              <!-- Bottom Action Bar (Isi dengan data contoh, Clear, Hitung) -->
+              <div class="pt-3 border-t border-slate-100 flex flex-wrap items-center justify-between gap-2">
+                <button type="button" onclick="fillSampleAnnualData()" class="inline-flex items-center gap-2 px-3 py-2 rounded-xl border border-slate-200 hover:bg-slate-50 text-xs font-semibold text-slate-700 transition">
+                  <span>Isi dengan data contoh</span>
+                  <span class="px-2 py-0.5 rounded-full text-[10px] font-extrabold bg-amber-400 text-slate-950">Standard</span>
+                </button>
+                <div class="flex items-center gap-2 ml-auto">
+                  <button type="button" onclick="resetActiveAnnualEmployee()" class="inline-flex items-center gap-1.5 px-3.5 py-2 rounded-xl border border-slate-200 hover:bg-rose-50 hover:text-rose-600 hover:border-rose-200 text-xs font-semibold text-slate-700 transition">
+                    <span>🗑️</span>
+                    <span>Clear</span>
+                  </button>
+                  <button type="button" onclick="recalculateAll(true)" class="inline-flex items-center gap-1.5 px-4 py-2 rounded-xl bg-theme-primary hover:bg-theme-primary text-theme-accent text-xs sm:text-sm font-bold shadow-sm transition">
+                    <span>🧮</span>
+                    <span>Hitung</span>
+                  </button>
                 </div>
               </div>
             </div>
           </div>
 
           <!-- RIGHT COLUMN: 2 Kartu Ringkasan & Rincian Formulir 1721-A1 -->
-          <div class="lg:col-span-7 space-y-5">
+          <div class="lg:col-span-6 space-y-5 lg:sticky lg:top-28">
             <!-- 2 Summary Cards -->
             <div class="grid grid-cols-1 sm:grid-cols-2 gap-4">
               <div class="bg-theme-primary rounded-2xl p-5 sm:p-6 text-white shadow-sm flex flex-col justify-between">
                 <span class="text-xs sm:text-sm font-medium text-theme-accent" data-i18n="decUnderpaymentTitle">PPh 21 Masa Desember (Kurang/Lebih Bayar)</span>
                 <div id="a_res_desember" class="text-2xl sm:text-3xl font-extrabold text-theme-accent my-2 tracking-tight">Rp 0</div>
-                <span class="text-xs text-slate-300">PPh Setahun – PPh Jan–Nov</span>
+                <span class="text-xs text-slate-300">PPh Terutang – PPh Jan–Nov</span>
               </div>
 
               <div class="panel-card rounded-2xl p-5 sm:p-6 flex flex-col justify-between">
@@ -1122,43 +1349,43 @@
 
               <div class="space-y-1.5 text-sm">
                 <div class="py-2 px-2 flex items-center justify-between">
-                  <span class="text-slate-600">Total Bruto Teratur (Gaji 12 bln + Tunjangan + BPJS)</span>
+                  <span class="text-slate-600">1–6. Penghasilan Teratur (Gaji, Tunjangan, Premi, Natura)</span>
                   <span id="a_res_bruto_teratur" class="font-semibold text-slate-900">Rp 0</span>
                 </div>
                 <div class="py-2 px-2 flex items-center justify-between">
-                  <span class="text-slate-600">Penghasilan Tidak Teratur (THR / Bonus)</span>
+                  <span class="text-slate-600">7. Tantiem, Bonus, Gratifikasi, Jasa Produksi &amp; THR</span>
                   <span id="a_res_thr" class="font-semibold text-slate-900">Rp 0</span>
                 </div>
                 <div class="py-2.5 px-3 rounded-lg bg-slate-50 flex items-center justify-between font-bold">
-                  <span class="text-slate-900">Total Penghasilan Bruto Setahun</span>
+                  <span class="text-slate-900">8. Jumlah Penghasilan Bruto</span>
                   <span id="a_res_bruto_total" class="text-blue-600">Rp 0</span>
                 </div>
                 <div class="py-2 px-2 flex items-center justify-between">
-                  <span class="text-slate-600">Pengurang: Biaya Jabatan (5%, maks. Rp 6.000.000)</span>
+                  <span class="text-slate-600">12. Jumlah Pengurang (Biaya Jabatan, Pensiun, Zakat)</span>
                   <span id="a_res_biaya_jabatan" class="font-semibold text-rose-600">- Rp 0</span>
                 </div>
                 <div class="py-2 px-2 flex items-center justify-between font-bold">
-                  <span class="text-slate-900">Penghasilan Neto Setahun</span>
+                  <span id="a_res_neto_label" class="text-slate-900">13. Jumlah Penghasilan Neto</span>
                   <span id="a_res_neto" class="text-slate-900">Rp 0</span>
                 </div>
                 <div class="py-2 px-2 flex items-center justify-between">
-                  <span id="a_res_ptkp_label" class="text-slate-600">PTKP Setahun (TK/0)</span>
+                  <span id="a_res_ptkp_label" class="text-slate-600">16. Penghasilan Tidak Kena Pajak (PTKP TK/0)</span>
                   <span id="a_res_ptkp" class="font-semibold text-rose-600">- Rp 54.000.000</span>
                 </div>
                 <div class="py-2.5 px-3 rounded-lg bg-slate-50 flex items-center justify-between font-bold">
-                  <span class="text-slate-900">Penghasilan Kena Pajak (PKP Dibulatkan)</span>
+                  <span class="text-slate-900">17. Penghasilan Kena Pajak Setahun/Disetahunkan</span>
                   <span id="a_res_pkp" class="text-blue-600">Rp 0</span>
                 </div>
                 <div class="py-2 px-2 flex items-center justify-between">
-                  <span class="text-slate-600">PPh 21 Setahun (Tarif Progresif Pasal 17 UU HPP)</span>
+                  <span class="text-slate-600">18. PPh Pasal 21 Terutang (Tarif Progresif Pasal 17)</span>
                   <span id="a_res_pph17" class="font-semibold text-slate-900">Rp 0</span>
                 </div>
                 <div class="py-2 px-2 flex items-center justify-between">
-                  <span class="text-slate-600">PPh 21 Telah Dipotong Jan–Nov (TER)</span>
+                  <span class="text-slate-600">21. PPh Pasal 21 Telah Dipotong Jan–Nov (TER)</span>
                   <span id="a_res_pph_jannov" class="font-semibold text-slate-900">Rp 0</span>
                 </div>
                 <div class="py-3 px-3 rounded-xl bg-theme-soft border border-amber-200/70 flex items-center justify-between font-extrabold text-base mt-2">
-                  <span class="text-slate-900">PPh 21 Terutang Masa Desember</span>
+                  <span class="text-slate-900">PPh 21 Kurang/(Lebih) Bayar Masa Desember</span>
                   <span id="a_res_pph_des_bottom" class="text-slate-900">Rp 0</span>
                 </div>
               </div>
@@ -1827,16 +2054,29 @@
         nama: '',
         npwp: '',
         ptkp: 'TK/0',
+        monthlyScheme: 'gross',      // 'gross' | 'gross-up'
+        annualScheme: 'gross',       // 'gross' | 'gross-up'
+        penghitunganMode: 'setahun', // 'setahun' | 'disetahunkan'
+        masaAwal: 1,
+        masaAkhir: 12,
+        // 7 Komponen Penghasilan Bulanan
         gajiBulanan: 0,
         tunjanganBulanan: 0,
+        tunjLainBulanan: 0,
+        honorariumBulanan: 0,
+        premiBulanan: 0,
+        naturaBulanan: 0,
         thrBulanan: 0,
-        gajiDes: 0,
-        gajiJanNov: 0,
-        tunjDes: 0,
-        bpjsDes: 0,
-        tunjJanNov: 0,
-        bpjsJanNov: 0,
+        // 7 Komponen Penghasilan & 3 Komponen Pengurang Tahunan (1721-A1)
+        aGaji: 0,
+        aTunjPph: 0,
+        aTunjLain: 0,
+        aHonorarium: 0,
+        aPremiAsuransi: 0,
+        aNatura: 0,
         thrSetahun: 0,
+        aIuranPensiun: 0,
+        aZakat: 0,
         pphJanNov: 0,
         monthlyThrOverrides: [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]
       };
@@ -1983,14 +2223,20 @@
       if (!emp) return;
       emp[field] = numVal;
 
+      const jumlahBulan = Math.max(1, (emp.masaAkhir || 12) - (emp.masaAwal || 1) + 1);
+
       if (field === 'gajiBulanan') {
-        emp.gajiDes = numVal;
-        emp.gajiJanNov = numVal * 11;
-      } else if (field === 'gajiDes') {
-        emp.gajiBulanan = numVal;
+        emp.aGaji = numVal * jumlahBulan;
       } else if (field === 'tunjanganBulanan') {
-        emp.tunjDes = numVal;
-        emp.tunjJanNov = numVal * 11;
+        emp.aTunjPph = numVal * jumlahBulan;
+      } else if (field === 'tunjLainBulanan') {
+        emp.aTunjLain = numVal * jumlahBulan;
+      } else if (field === 'honorariumBulanan') {
+        emp.aHonorarium = numVal * jumlahBulan;
+      } else if (field === 'premiBulanan') {
+        emp.aPremiAsuransi = numVal * jumlahBulan;
+      } else if (field === 'naturaBulanan') {
+        emp.aNatura = numVal * jumlahBulan;
       } else if (field === 'thrBulanan') {
         emp.thrSetahun = numVal;
       }
@@ -2009,39 +2255,167 @@
 
     // =========================================================================
     // E. KALKULASI PAJAK (PPh 21 BULANAN TER, TAHUNAN 1721-A1, BADAN 31E)
+    //    Mendukung Akurat Skema GROSS maupun GROSS-UP (PMK 168/2023)
     // =========================================================================
+    function solveMonthlyGrossUp(ptkp, baseBruto) {
+      const cat = (PTKP_MAP[ptkp] || PTKP_MAP['TK/0']).ter;
+      if (baseBruto <= 0) return { tunjPph: 0, bruto: 0, rate: 0, category: cat };
+      const table = cat === 'A' ? TER_TABLE_A : cat === 'B' ? TER_TABLE_B : TER_TABLE_C;
+
+      for (let i = 0; i < table.length; i++) {
+        const [upper, rate] = table[i];
+        if (rate === 0) {
+          if (baseBruto <= upper) {
+            return { tunjPph: 0, bruto: baseBruto, rate: 0, category: cat };
+          }
+          continue;
+        }
+        const candTunj = Math.round((baseBruto * rate) / (1 - rate));
+        const candBruto = baseBruto + candTunj;
+        const check = getTerRate(ptkp, candBruto);
+        if (check.rate === rate && Math.round(candBruto * rate) === candTunj) {
+          return { tunjPph: candTunj, bruto: candBruto, rate, category: cat };
+        }
+      }
+
+      let tunj = 0;
+      for (let step = 0; step < 25; step++) {
+        const { rate } = getTerRate(ptkp, baseBruto + tunj);
+        const nextTunj = Math.round((baseBruto + tunj) * rate);
+        if (nextTunj === tunj) break;
+        tunj = nextTunj;
+      }
+      const finalBruto = baseBruto + tunj;
+      const finalInfo = getTerRate(ptkp, finalBruto);
+      return { tunjPph: tunj, bruto: finalBruto, rate: finalInfo.rate, category: finalInfo.category };
+    }
+
     function computeEmployeeMonthly(emp) {
-      const bruto = (emp.gajiBulanan || 0) + (emp.tunjanganBulanan || 0) + (emp.thrBulanan || 0);
+      const scheme = emp.monthlyScheme || 'gross';
+      const baseTanpaTunjPph =
+        (emp.gajiBulanan || 0) +
+        (emp.tunjLainBulanan || 0) +
+        (emp.honorariumBulanan || 0) +
+        (emp.premiBulanan || 0) +
+        (emp.naturaBulanan || 0) +
+        (emp.thrBulanan || 0);
+
+      if (scheme === 'gross-up') {
+        const gu = solveMonthlyGrossUp(emp.ptkp, baseTanpaTunjPph);
+        const pph = Math.round(gu.bruto * gu.rate);
+        const thp = gu.bruto - pph;
+        return {
+          scheme: 'gross-up',
+          tunjPph: gu.tunjPph,
+          bruto: gu.bruto,
+          rate: gu.rate,
+          category: gu.category,
+          pph,
+          thp
+        };
+      }
+
+      const tunjPph = emp.tunjanganBulanan || 0;
+      const bruto = baseTanpaTunjPph + tunjPph;
       const { rate, category } = getTerRate(emp.ptkp, bruto);
       const pph = Math.round(bruto * rate);
       const thp = bruto - pph;
-      return { bruto, rate, category, pph, thp };
+      return {
+        scheme: 'gross',
+        tunjPph,
+        bruto,
+        rate,
+        category,
+        pph,
+        thp
+      };
     }
 
-    function computeEmployeeAnnual(emp) {
-      const brutoTeratur = (emp.gajiDes || 0) + (emp.gajiJanNov || 0) +
-                           (emp.tunjDes || 0) + (emp.tunjJanNov || 0) +
-                           (emp.bpjsDes || 0) + (emp.bpjsJanNov || 0);
+    function evalAnnualTaxForTunjPph(emp, tunjPphCandidate, jumlahBulan) {
+      const penghasilanTeraturTanpaTunjPph =
+        (emp.aGaji || 0) +
+        (emp.aTunjLain || 0) +
+        (emp.aHonorarium || 0) +
+        (emp.aPremiAsuransi || 0) +
+        (emp.aNatura || 0);
       const thr = emp.thrSetahun || 0;
-      const brutoTotal = brutoTeratur + thr;
-      const biayaJabatan = Math.min(Math.round(brutoTotal * 0.05), 6000000);
-      const neto = Math.max(0, brutoTotal - biayaJabatan);
+      const brutoTotal = penghasilanTeraturTanpaTunjPph + tunjPphCandidate + thr;
+
+      const maxBiayaJabatan = Math.min(jumlahBulan * 500000, 6000000);
+      const biayaJabatan = Math.min(Math.round(brutoTotal * 0.05), maxBiayaJabatan);
+      const iuranPensiun = emp.aIuranPensiun || 0;
+      const zakat = emp.aZakat || 0;
+      const jumlahPengurang = biayaJabatan + iuranPensiun + zakat;
+      const neto = Math.max(0, brutoTotal - jumlahPengurang);
+
+      const isDisetahunkan = (emp.penghitunganMode || 'setahun') === 'disetahunkan' && jumlahBulan < 12;
+      let netoSetahun = neto;
+      if (isDisetahunkan) {
+        const netoTeratur = Math.max(0, neto - thr);
+        netoSetahun = Math.round((netoTeratur * 12) / jumlahBulan) + thr;
+      }
+
       const ptkpAmount = (PTKP_MAP[emp.ptkp] || PTKP_MAP['TK/0']).amount;
-      const pkpRaw = Math.max(0, neto - ptkpAmount);
+      const pkpRaw = Math.max(0, netoSetahun - ptkpAmount);
       const pkpRounded = Math.floor(pkpRaw / 1000) * 1000;
-      const pphSetahun = calcPasal17(pkpRounded);
-      const pphJanNov = emp.pphJanNov || 0;
-      const pphDesember = pphSetahun - pphJanNov;
+      const pphSetahunPenuh = calcPasal17(pkpRounded);
+      const pphTerutang = isDisetahunkan
+        ? Math.round((pphSetahunPenuh * jumlahBulan) / 12)
+        : pphSetahunPenuh;
 
       return {
-        brutoTeratur,
+        brutoTeratur: penghasilanTeraturTanpaTunjPph + tunjPphCandidate,
         thr,
         brutoTotal,
         biayaJabatan,
+        iuranPensiun,
+        zakat,
+        jumlahPengurang,
         neto,
+        netoSetahun,
+        isDisetahunkan,
         ptkpAmount,
         pkpRounded,
-        pphSetahun,
+        pphSetahunPenuh,
+        pphTerutang
+      };
+    }
+
+    function solveAnnualGrossUp(emp, jumlahBulan) {
+      let low = 0;
+      let high = 2000000000;
+      for (let i = 0; i < 45; i++) {
+        const mid = Math.floor((low + high) / 2);
+        const res = evalAnnualTaxForTunjPph(emp, mid, jumlahBulan);
+        if (res.pphTerutang > mid) {
+          low = mid + 1;
+        } else {
+          high = mid;
+        }
+      }
+      return low;
+    }
+
+    function computeEmployeeAnnual(emp) {
+      const masaAwal = Number(emp.masaAwal) || 1;
+      const masaAkhir = Math.max(masaAwal, Number(emp.masaAkhir) || 12);
+      const jumlahBulan = Math.max(1, masaAkhir - masaAwal + 1);
+      const scheme = emp.annualScheme || 'gross';
+
+      const tunjPphEffective = scheme === 'gross-up'
+        ? solveAnnualGrossUp(emp, jumlahBulan)
+        : (emp.aTunjPph || 0);
+
+      const calc = evalAnnualTaxForTunjPph(emp, tunjPphEffective, jumlahBulan);
+      const pphJanNov = emp.pphJanNov || 0;
+      const pphDesember = calc.pphTerutang - pphJanNov;
+
+      return {
+        ...calc,
+        scheme,
+        jumlahBulan,
+        tunjPphEffective,
+        pphSetahun: calc.pphTerutang,
         pphJanNov,
         pphDesember
       };
@@ -2111,26 +2485,37 @@
       document.getElementById('annualEmpSelector').innerHTML = empOptions;
 
       if (emp) {
-        // Tab 1 Inputs
+        // Tab 1 Inputs (Bulanan)
         document.getElementById('m_nama').value = emp.nama || '';
         document.getElementById('m_npwp').value = emp.npwp || '';
         document.getElementById('m_ptkp').value = emp.ptkp || 'TK/0';
         document.getElementById('m_gaji').value = formatNumberDots(emp.gajiBulanan);
         document.getElementById('m_tunjangan').value = formatNumberDots(emp.tunjanganBulanan);
+        document.getElementById('m_tunjLain').value = formatNumberDots(emp.tunjLainBulanan);
+        document.getElementById('m_honorarium').value = formatNumberDots(emp.honorariumBulanan);
+        document.getElementById('m_premi').value = formatNumberDots(emp.premiBulanan);
+        document.getElementById('m_natura').value = formatNumberDots(emp.naturaBulanan);
         document.getElementById('m_thr').value = formatNumberDots(emp.thrBulanan);
+        updateSchemeButtonsUI('monthly', emp.monthlyScheme || 'gross');
 
-        // Tab 2 Inputs
+        // Tab 2 Inputs (Tahunan 1721-A1)
         document.getElementById('a_nama').value = emp.nama || '';
         document.getElementById('a_npwp').value = emp.npwp || '';
         document.getElementById('a_ptkp').value = emp.ptkp || 'TK/0';
-        document.getElementById('a_gajiDes').value = formatNumberDots(emp.gajiDes);
-        document.getElementById('a_gajiJanNov').value = formatNumberDots(emp.gajiJanNov);
-        document.getElementById('a_tunjDes').value = formatNumberDots(emp.tunjDes);
-        document.getElementById('a_bpjsDes').value = formatNumberDots(emp.bpjsDes);
-        document.getElementById('a_tunjJanNov').value = formatNumberDots(emp.tunjJanNov);
-        document.getElementById('a_bpjsJanNov').value = formatNumberDots(emp.bpjsJanNov);
+        document.getElementById('a_penghitungan').value = emp.penghitunganMode || 'setahun';
+        document.getElementById('a_masaAwal').value = String(emp.masaAwal || 1);
+        document.getElementById('a_masaAkhir').value = String(emp.masaAkhir || 12);
+        document.getElementById('a_gaji').value = formatNumberDots(emp.aGaji);
+        document.getElementById('a_tunjPph').value = formatNumberDots(emp.aTunjPph);
+        document.getElementById('a_tunjLain').value = formatNumberDots(emp.aTunjLain);
+        document.getElementById('a_honorarium').value = formatNumberDots(emp.aHonorarium);
+        document.getElementById('a_premiAsuransi').value = formatNumberDots(emp.aPremiAsuransi);
+        document.getElementById('a_natura').value = formatNumberDots(emp.aNatura);
         document.getElementById('a_thrSetahun').value = formatNumberDots(emp.thrSetahun);
+        document.getElementById('a_iuranPensiun').value = formatNumberDots(emp.aIuranPensiun);
+        document.getElementById('a_zakat').value = formatNumberDots(emp.aZakat);
         document.getElementById('a_pphJanNov').value = formatNumberDots(emp.pphJanNov);
+        updateSchemeButtonsUI('annual', emp.annualScheme || 'gross');
       }
 
       // Tab 3 Corporate Inputs
@@ -2148,28 +2533,43 @@
       if (emp) {
         const displayEmpName = emp.nama && emp.nama.trim() ? emp.nama.trim() : '(Belum diisi)';
 
-        // 1. Update Right Panel Tab 1 (Bulanan)
+        // 1. Update Right Panel & Shaded Boxes Tab 1 (Bulanan)
         const mRes = computeEmployeeMonthly(emp);
+        if (mRes.scheme === 'gross-up') {
+          document.getElementById('m_tunjangan').value = formatNumberDots(mRes.tunjPph);
+        }
+        document.getElementById('m_bruto_box').value = formatNumberDots(mRes.bruto);
         document.getElementById('m_res_pph').textContent = formatRupiah(mRes.pph);
         document.getElementById('m_res_rate_label').textContent = `Tarif TER: ${(mRes.rate * 100).toFixed(2)}%`;
         document.getElementById('m_res_thp').textContent = formatRupiah(mRes.thp);
         document.getElementById('m_res_emp_subtitle').textContent = `Karyawan: ${displayEmpName}${emp.npwp ? ' (' + emp.npwp + ')' : ''}`;
+        document.getElementById('m_res_scheme_badge').textContent = mRes.scheme === 'gross-up' ? 'Gross-up (Tunjangan Pajak Penuh)' : 'Gross';
         document.getElementById('m_res_bruto').textContent = formatRupiah(mRes.bruto);
         document.getElementById('m_res_cat_badge').textContent = `Kategori ${mRes.category} (PTKP ${emp.ptkp})`;
         document.getElementById('m_res_rate').textContent = `${(mRes.rate * 100).toFixed(2)}%`;
         document.getElementById('m_res_pph_bottom').textContent = formatRupiah(mRes.pph);
 
-        // 2. Update Right Panel Tab 2 (Tahunan)
+        // 2. Update Right Panel & Shaded Boxes Tab 2 (Tahunan 1721-A1)
         const aRes = computeEmployeeAnnual(emp);
+        if (aRes.scheme === 'gross-up') {
+          document.getElementById('a_tunjPph').value = formatNumberDots(aRes.tunjPphEffective);
+        }
+        document.getElementById('a_bruto_box').value = formatNumberDots(aRes.brutoTotal);
+        document.getElementById('a_biayaJabatan_box').value = formatNumberDots(aRes.biayaJabatan);
+        document.getElementById('a_jumlahPengurang_box').value = formatNumberDots(aRes.jumlahPengurang);
+
         document.getElementById('a_res_desember').textContent = formatRupiah(aRes.pphDesember);
         document.getElementById('a_res_setahun').textContent = formatRupiah(aRes.pphSetahun);
-        document.getElementById('a_res_emp_subtitle').textContent = `Karyawan: ${displayEmpName}${emp.npwp ? ' (' + emp.npwp + ')' : ''}`;
+        document.getElementById('a_res_emp_subtitle').textContent = `Karyawan: ${displayEmpName}${emp.npwp ? ' (' + emp.npwp + ')' : ''} • ${aRes.jumlahBulan} Bulan (${aRes.scheme === 'gross-up' ? 'Gross-up' : 'Gross'})`;
         document.getElementById('a_res_bruto_teratur').textContent = formatRupiah(aRes.brutoTeratur);
         document.getElementById('a_res_thr').textContent = formatRupiah(aRes.thr);
         document.getElementById('a_res_bruto_total').textContent = formatRupiah(aRes.brutoTotal);
-        document.getElementById('a_res_biaya_jabatan').textContent = `- ${formatRupiah(aRes.biayaJabatan)}`;
-        document.getElementById('a_res_neto').textContent = formatRupiah(aRes.neto);
-        document.getElementById('a_res_ptkp_label').textContent = `PTKP Setahun (${emp.ptkp})`;
+        document.getElementById('a_res_biaya_jabatan').textContent = `- ${formatRupiah(aRes.jumlahPengurang)}`;
+        document.getElementById('a_res_neto_label').textContent = aRes.isDisetahunkan
+          ? `15. Penghasilan Neto Disetahunkan (12/${aRes.jumlahBulan} bln)`
+          : '13. Jumlah Penghasilan Neto';
+        document.getElementById('a_res_neto').textContent = formatRupiah(aRes.netoSetahun);
+        document.getElementById('a_res_ptkp_label').textContent = `16. Penghasilan Tidak Kena Pajak (PTKP ${emp.ptkp})`;
         document.getElementById('a_res_ptkp').textContent = `- ${formatRupiah(aRes.ptkpAmount)}`;
         document.getElementById('a_res_pkp').textContent = formatRupiah(aRes.pkpRounded);
         document.getElementById('a_res_pph17').textContent = formatRupiah(aRes.pphSetahun);
@@ -2217,8 +2617,10 @@
 
       monthlyBody.innerHTML = proj.employees.map((emp, idx) => {
         const m = computeEmployeeMonthly(emp);
+        const otherAllowanceTotal = (emp.tunjLainBulanan || 0) + (emp.honorariumBulanan || 0) + (emp.premiBulanan || 0) + (emp.naturaBulanan || 0);
+        const effectiveTunjDisplay = m.tunjPph + otherAllowanceTotal;
         mSumGaji += emp.gajiBulanan;
-        mSumTunj += emp.tunjanganBulanan;
+        mSumTunj += effectiveTunjDisplay;
         mSumThr += emp.thrBulanan;
         mSumBruto += m.bruto;
         mSumPph += m.pph;
@@ -2258,7 +2660,7 @@
                 class="tax-input-sm w-28 text-right font-semibold" />
             </td>
             <td class="py-2 px-2 text-right" onclick="event.stopPropagation()">
-              <input type="text" inputmode="numeric" value="${formatNumberDots(emp.tunjanganBulanan)}"
+              <input type="text" inputmode="numeric" value="${formatNumberDots(effectiveTunjDisplay)}"
                 oninput="inlineEditEmpNum(this, '${emp.id}', 'tunjanganBulanan')"
                 class="tax-input-sm w-28 text-right" />
             </td>
@@ -2365,7 +2767,6 @@
       if (setCompInput && document.activeElement !== setCompInput) {
         setCompInput.value = newName;
       }
-      // Update option label in header select
       const headerSel = document.getElementById('headerProjectSelect');
       const idx = appData.projects.findIndex(p => p.id === proj.id);
       if (headerSel && headerSel.options[idx]) {
@@ -2413,13 +2814,16 @@
       const proj = getActiveProject();
       const emp = proj.employees.find(e => e.id === empId);
       if (!emp) return;
+      const jumlahBulan = Math.max(1, (emp.masaAkhir || 12) - (emp.masaAwal || 1) + 1);
       emp[field] = numVal;
       if (field === 'gajiBulanan') {
-        emp.gajiDes = numVal;
-        emp.gajiJanNov = numVal * 11;
+        emp.aGaji = numVal * jumlahBulan;
       } else if (field === 'tunjanganBulanan') {
-        emp.tunjDes = numVal;
-        emp.tunjJanNov = numVal * 11;
+        emp.tunjLainBulanan = 0;
+        emp.honorariumBulanan = 0;
+        emp.premiBulanan = 0;
+        emp.naturaBulanan = 0;
+        emp.aTunjPph = numVal * jumlahBulan;
       } else if (field === 'thrBulanan') {
         emp.thrSetahun = numVal;
       }
@@ -2428,6 +2832,130 @@
         populateFormsFromActiveState();
       }
       recalculateAll(false);
+    }
+
+    function setEmployeeScheme(scope, scheme) {
+      const emp = getActiveEmployee();
+      if (!emp) return;
+      if (scope === 'monthly') {
+        emp.monthlyScheme = scheme;
+      } else {
+        emp.annualScheme = scheme;
+      }
+      saveAppData();
+      populateFormsFromActiveState();
+      recalculateAll(false);
+    }
+
+    function updateSchemeButtonsUI(scope, scheme) {
+      const isGrossUp = scheme === 'gross-up';
+      const activeBtnClass = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-bold bg-white text-sky-700 border border-sky-500 shadow-xs transition cursor-pointer';
+      const inactiveBtnClass = 'py-2 px-3 rounded-lg text-xs sm:text-sm font-semibold text-slate-600 hover:text-slate-900 transition cursor-pointer';
+
+      if (scope === 'monthly') {
+        const gBtn = document.getElementById('m_scheme_gross');
+        const guBtn = document.getElementById('m_scheme_grossup');
+        const tunjInput = document.getElementById('m_tunjangan');
+        const badge = document.getElementById('m_grossup_badge');
+        const hint = document.getElementById('m_tunjPph_hint');
+        if (gBtn && guBtn) {
+          gBtn.className = isGrossUp ? inactiveBtnClass : activeBtnClass;
+          guBtn.className = isGrossUp ? activeBtnClass : inactiveBtnClass;
+        }
+        if (tunjInput) {
+          tunjInput.readOnly = isGrossUp;
+          tunjInput.classList.toggle('bg-emerald-50/70', isGrossUp);
+          tunjInput.classList.toggle('border-emerald-300', isGrossUp);
+          tunjInput.classList.toggle('text-emerald-800', isGrossUp);
+        }
+        if (badge) badge.classList.toggle('hidden', !isGrossUp);
+        if (hint) hint.classList.toggle('hidden', !isGrossUp);
+      } else {
+        const gBtn = document.getElementById('a_scheme_gross');
+        const guBtn = document.getElementById('a_scheme_grossup');
+        const tunjInput = document.getElementById('a_tunjPph');
+        const badge = document.getElementById('a_grossup_badge');
+        const hint = document.getElementById('a_tunjPph_hint');
+        if (gBtn && guBtn) {
+          gBtn.className = isGrossUp ? inactiveBtnClass : activeBtnClass;
+          guBtn.className = isGrossUp ? activeBtnClass : inactiveBtnClass;
+        }
+        if (tunjInput) {
+          tunjInput.readOnly = isGrossUp;
+          tunjInput.classList.toggle('bg-emerald-50/70', isGrossUp);
+          tunjInput.classList.toggle('border-emerald-300', isGrossUp);
+          tunjInput.classList.toggle('text-emerald-800', isGrossUp);
+        }
+        if (badge) badge.classList.toggle('hidden', !isGrossUp);
+        if (hint) hint.classList.toggle('hidden', !isGrossUp);
+      }
+    }
+
+    function handleMasaChange() {
+      const emp = getActiveEmployee();
+      if (!emp) return;
+      const awal = parseInt(document.getElementById('a_masaAwal').value, 10) || 1;
+      let akhir = parseInt(document.getElementById('a_masaAkhir').value, 10) || 12;
+      if (akhir < awal) {
+        akhir = awal;
+        document.getElementById('a_masaAkhir').value = String(akhir);
+      }
+      emp.masaAwal = awal;
+      emp.masaAkhir = akhir;
+      saveAppData();
+      recalculateAll(false);
+    }
+
+    function fillSampleMonthlyData() {
+      const emp = getActiveEmployee();
+      if (!emp) return;
+      if (!emp.nama || !emp.nama.trim()) {
+        emp.nama = 'Pegawai Tetap (Contoh)';
+      }
+      emp.ptkp = 'TK/0';
+      emp.monthlyScheme = 'gross';
+      emp.gajiBulanan = 15000000;
+      emp.tunjanganBulanan = 0;
+      emp.tunjLainBulanan = 2500000;
+      emp.honorariumBulanan = 0;
+      emp.premiBulanan = 250000;
+      emp.naturaBulanan = 0;
+      emp.thrBulanan = 0;
+      emp.aGaji = 15000000 * 12;
+      emp.aTunjLain = 2500000 * 12;
+      emp.aPremiAsuransi = 250000 * 12;
+      saveAppData();
+      populateFormsFromActiveState();
+      recalculateAll(true);
+    }
+
+    function fillSampleAnnualData() {
+      const emp = getActiveEmployee();
+      if (!emp) return;
+      if (!emp.nama || !emp.nama.trim()) {
+        emp.nama = 'Pegawai Tetap (Contoh)';
+      }
+      emp.ptkp = 'K/1';
+      emp.annualScheme = 'gross';
+      emp.penghitunganMode = 'setahun';
+      emp.masaAwal = 1;
+      emp.masaAkhir = 12;
+      emp.aGaji = 180000000;
+      emp.aTunjPph = 0;
+      emp.aTunjLain = 24000000;
+      emp.aHonorarium = 0;
+      emp.aPremiAsuransi = 3000000;
+      emp.aNatura = 0;
+      emp.thrSetahun = 15000000;
+      emp.aIuranPensiun = 3600000;
+      emp.aZakat = 0;
+      const brutoBln = Math.round((emp.aGaji + emp.aTunjLain + emp.aPremiAsuransi) / 12);
+      const { rate } = getTerRate(emp.ptkp, brutoBln);
+      emp.pphJanNov = Math.round(brutoBln * rate) * 11;
+
+      saveAppData();
+      populateFormsFromActiveState();
+      recalculateAll(true);
     }
 
     function addNewEmployee() {
@@ -2483,12 +3011,16 @@
     function autoFillJanNovTer() {
       const emp = getActiveEmployee();
       if (!emp) return;
-      const monthlyGaji = Math.round((emp.gajiJanNov || 0) / 11);
-      const monthlyTunj = Math.round((emp.tunjJanNov || 0) / 11);
-      const monthlyBpjs = Math.round((emp.bpjsJanNov || 0) / 11);
-      const brutoBln = monthlyGaji + monthlyTunj + monthlyBpjs;
+      const masaAwal = Number(emp.masaAwal) || 1;
+      const masaAkhir = Math.max(masaAwal, Number(emp.masaAkhir) || 12);
+      const jumlahBulan = Math.max(1, masaAkhir - masaAwal + 1);
+      const priorMonths = Math.max(0, jumlahBulan - 1);
+
+      const totalTeratur = (emp.aGaji || 0) + (emp.aTunjPph || 0) + (emp.aTunjLain || 0) +
+                           (emp.aHonorarium || 0) + (emp.aPremiAsuransi || 0) + (emp.aNatura || 0);
+      const brutoBln = Math.round(totalTeratur / jumlahBulan);
       const { rate } = getTerRate(emp.ptkp, brutoBln);
-      emp.pphJanNov = Math.round(brutoBln * rate) * 11;
+      emp.pphJanNov = Math.round(brutoBln * rate) * priorMonths;
       saveAppData();
       populateFormsFromActiveState();
       recalculateAll(true);
@@ -2497,8 +3029,13 @@
     function resetActiveMonthlyEmployee() {
       const emp = getActiveEmployee();
       if (!emp) return;
+      emp.monthlyScheme = 'gross';
       emp.gajiBulanan = 0;
       emp.tunjanganBulanan = 0;
+      emp.tunjLainBulanan = 0;
+      emp.honorariumBulanan = 0;
+      emp.premiBulanan = 0;
+      emp.naturaBulanan = 0;
       emp.thrBulanan = 0;
       saveAppData();
       populateFormsFromActiveState();
@@ -2508,13 +3045,19 @@
     function resetActiveAnnualEmployee() {
       const emp = getActiveEmployee();
       if (!emp) return;
-      emp.gajiDes = 0;
-      emp.gajiJanNov = 0;
-      emp.tunjDes = 0;
-      emp.bpjsDes = 0;
-      emp.tunjJanNov = 0;
-      emp.bpjsJanNov = 0;
+      emp.annualScheme = 'gross';
+      emp.penghitunganMode = 'setahun';
+      emp.masaAwal = 1;
+      emp.masaAkhir = 12;
+      emp.aGaji = 0;
+      emp.aTunjPph = 0;
+      emp.aTunjLain = 0;
+      emp.aHonorarium = 0;
+      emp.aPremiAsuransi = 0;
+      emp.aNatura = 0;
       emp.thrSetahun = 0;
+      emp.aIuranPensiun = 0;
+      emp.aZakat = 0;
       emp.pphJanNov = 0;
       saveAppData();
       populateFormsFromActiveState();
@@ -2573,9 +3116,18 @@
         'Juli', 'Agustus', 'September', 'Oktober', 'November', 'Desember'
       ];
 
-      const avgGajiJanNov = emp.gajiJanNov > 0 ? Math.round(emp.gajiJanNov / 11) : (emp.gajiBulanan || 0);
-      const avgTunjJanNov = emp.tunjJanNov > 0 ? Math.round(emp.tunjJanNov / 11) : (emp.tunjanganBulanan || 0);
-      const avgBpjsJanNov = emp.bpjsJanNov > 0 ? Math.round(emp.bpjsJanNov / 11) : 0;
+      const masaAwal = Number(emp.masaAwal) || 1;
+      const masaAkhir = Math.max(masaAwal, Number(emp.masaAkhir) || 12);
+      const jumlahBulan = Math.max(1, masaAkhir - masaAwal + 1);
+
+      const totalTeraturSetahun = (emp.aGaji || 0) + (emp.aTunjPph || 0) + (emp.aTunjLain || 0) +
+                                  (emp.aHonorarium || 0) + (emp.aPremiAsuransi || 0) + (emp.aNatura || 0);
+      const monthlyBulananTotal = (emp.gajiBulanan || 0) + (emp.tunjanganBulanan || 0) + (emp.tunjLainBulanan || 0) +
+                                  (emp.honorariumBulanan || 0) + (emp.premiBulanan || 0) + (emp.naturaBulanan || 0);
+
+      const avgGajiTunjMonthly = totalTeraturSetahun > 0
+        ? Math.round(totalTeraturSetahun / jumlahBulan)
+        : monthlyBulananTotal;
 
       let totalBruto12 = 0;
       let totalPphJanNov = 0;
@@ -2583,9 +3135,7 @@
 
       for (let idx = 0; idx < 12; idx++) {
         const isDec = idx === 11;
-        const gajiTunjBpjs = isDec
-          ? ((emp.gajiDes || emp.gajiBulanan || 0) + (emp.tunjDes || emp.tunjanganBulanan || 0) + (emp.bpjsDes || 0))
-          : (avgGajiJanNov + avgTunjJanNov + avgBpjsJanNov);
+        const gajiTunjBpjs = avgGajiTunjMonthly;
 
         const thrMonth = emp.monthlyThrOverrides[idx] || 0;
         const brutoMonth = gajiTunjBpjs + thrMonth;
@@ -3024,8 +3574,10 @@
         const rows = targetEmployees.map((emp, idx) => {
           const m = computeEmployeeMonthly(emp);
           const empName = emp.nama && emp.nama.trim() ? emp.nama.trim() : `Karyawan #${idx + 1}`;
+          const otherTunj = (emp.tunjLainBulanan || 0) + (emp.honorariumBulanan || 0) + (emp.premiBulanan || 0) + (emp.naturaBulanan || 0);
+          const tunjPrint = m.tunjPph + otherTunj;
           sumGaji += emp.gajiBulanan;
-          sumTunj += emp.tunjanganBulanan;
+          sumTunj += tunjPrint;
           sumThr += emp.thrBulanan;
           sumBruto += m.bruto;
           sumPph += m.pph;
@@ -3036,7 +3588,7 @@
               <td><strong>${escapeHtml(empName)}</strong><br/><span style="color:#64748b;">${escapeHtml(emp.npwp || '-')}</span></td>
               <td style="text-align:center;">${emp.ptkp} (TER ${m.category})</td>
               <td style="text-align:right;">${formatRupiah(emp.gajiBulanan)}</td>
-              <td style="text-align:right;">${formatRupiah(emp.tunjanganBulanan)}</td>
+              <td style="text-align:right;">${formatRupiah(tunjPrint)}</td>
               <td style="text-align:right;">${formatRupiah(emp.thrBulanan)}</td>
               <td style="text-align:right;font-weight:700;">${formatRupiah(m.bruto)}</td>
               <td style="text-align:center;">${(m.rate * 100).toFixed(2)}%</td>
@@ -3113,8 +3665,8 @@
           const a = computeEmployeeAnnual(emp);
           const empName = emp.nama && emp.nama.trim() ? emp.nama.trim() : `Karyawan #${idx + 1}`;
           sumBruto += a.brutoTotal;
-          sumBj += a.biayaJabatan;
-          sumNeto += a.neto;
+          sumBj += a.jumlahPengurang;
+          sumNeto += a.netoSetahun;
           sumPtkp += a.ptkpAmount;
           sumPkp += a.pkpRounded;
           sumPph17 += a.pphSetahun;
@@ -3126,8 +3678,8 @@
               <td style="text-align:center;">${idx + 1}</td>
               <td><strong>${escapeHtml(empName)}</strong><br/><span style="color:#64748b;">${escapeHtml(emp.npwp || '-')} (${emp.ptkp})</span></td>
               <td style="text-align:right;">${formatRupiah(a.brutoTotal)}</td>
-              <td style="text-align:right;">${formatRupiah(a.biayaJabatan)}</td>
-              <td style="text-align:right;">${formatRupiah(a.neto)}</td>
+              <td style="text-align:right;">${formatRupiah(a.jumlahPengurang)}</td>
+              <td style="text-align:right;">${formatRupiah(a.netoSetahun)}</td>
               <td style="text-align:right;">${formatRupiah(a.ptkpAmount)}</td>
               <td style="text-align:right;">${formatRupiah(a.pkpRounded)}</td>
               <td style="text-align:right;font-weight:700;">${formatRupiah(a.pphSetahun)}</td>
